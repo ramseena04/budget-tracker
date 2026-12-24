@@ -25,7 +25,7 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001}
       containers:
         - name: api
-          image: ghcr.io/ramseena04/budget-tracker:36448bb67a3b2a84ac1eb958bfa5cb8a4d9bc696
+          image: ghcr.io/ramseena04/budget-tracker:34e8e8831f87b800c7cead67f45ac013dad1b998
           ports: [{containerPort: 8000}]
           readinessProbe:
             httpGet: {path: /health, port: 8000}

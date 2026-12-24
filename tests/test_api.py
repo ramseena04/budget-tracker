@@ -18,3 +18,9 @@ def test_budget_flow(tmp_path, monkeypatch):
 def test_rejects_negative_amount():
     r = client.post("/transactions", json={"kind": "expense", "amount": -5, "category": "x"})
     assert r.status_code == 422
+
+
+def test_home_page():
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "Budget Tracker" in r.text

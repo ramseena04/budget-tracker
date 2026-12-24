@@ -6,6 +6,7 @@ from decimal import Decimal
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="Budget Tracker", version="1.2.0")
@@ -77,3 +78,8 @@ def summary():
         "balance": (totals["income"] - totals["expense"]) / 100,
         "expense_by_category": {k: v / 100 for k, v in spent.items()},
     }
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(os.path.join(os.path.dirname(__file__), "static", "index.html"))

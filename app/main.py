@@ -8,7 +8,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="Budget Tracker", version="1.0.0")
+app = FastAPI(title="Budget Tracker", version="1.2.0")
 
 
 class TransactionIn(BaseModel):
